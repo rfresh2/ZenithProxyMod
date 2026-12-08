@@ -44,7 +44,7 @@ dependencies {
 	minecraft("com.mojang:minecraft:${minecraft_version}")
 	implementation("net.fabricmc:fabric-loader:${loader_version}")
 	implementation("net.fabricmc.fabric-api:fabric-api:$fabric_api_version")
-	runtimeOnly("maven.modrinth:modmenu:$modmenu_version")
+//	runtimeOnly("maven.modrinth:modmenu:$modmenu_version")
 }
 
 tasks {

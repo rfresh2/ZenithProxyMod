@@ -2,6 +2,7 @@ package com.zenith.mixin;
 
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.client.gui.components.ObjectSelectionList;
 import net.minecraft.client.gui.screens.ConnectScreen;
 import net.minecraft.client.gui.screens.multiplayer.JoinMultiplayerScreen;
@@ -10,7 +11,6 @@ import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.client.multiplayer.ServerData;
 import net.minecraft.client.multiplayer.TransferState;
 import net.minecraft.client.multiplayer.resolver.ServerAddress;
-import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.resources.Identifier;
 import org.lwjgl.sdl.SDLMouse;
 import org.spongepowered.asm.mixin.Final;
@@ -81,8 +81,8 @@ public abstract class MixinServerSelectionList extends ObjectSelectionList<Serve
     }
 
     @Override
-    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics, int mouseX, int mouseY, float partialTick) {
-        super.extractWidgetRenderState(guiGraphics, mouseX, mouseY, partialTick);
+    public void extractWidgetRenderState(GuiGraphicsExtractor guiGraphics) {
+        super.extractWidgetRenderState(guiGraphics);
         List<ServerSelectionList.Entry> children = this.children();
         int left = this.getRowLeft();
         int width = this.getRowWidth();
@@ -101,8 +101,8 @@ public abstract class MixinServerSelectionList extends ObjectSelectionList<Serve
             int buttonBoundRight = getButtonBoundRight(left, width);
             int buttonBoundTop = getButtonBoundTop(top);
             int buttonBoundBottom = getButtonBoundBottom(top);
-            boolean zHovering = isHoveringOverButton(mouseX, mouseY, buttonBoundLeft, buttonBoundRight, buttonBoundTop, buttonBoundBottom);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, zHovering
+            boolean zHovering = isHoveringOverButton(guiGraphics.mouseX(), guiGraphics.mouseY(), buttonBoundLeft, buttonBoundRight, buttonBoundTop, buttonBoundBottom);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, zHovering
                                        ? ServerSelectionList.JOIN_HIGHLIGHTED_SPRITE
                                        : ServerSelectionList.JOIN_SPRITE,
                                    buttonBoundLeft, buttonBoundTop, buttonWidth, buttonHeight);
